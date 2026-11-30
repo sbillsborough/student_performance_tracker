@@ -44,4 +44,6 @@ class Student:
         print(f"Final Grade  : {self.grade}")
         print("Module Breakdown:")
 
-       
+        # Loop through indices to match each module with its corresponding mark
+        for i in range(len(self.module_list)):
+            print(f"  - {self.module_list[i]}: {self.marks_list[i]:.2f}%")
