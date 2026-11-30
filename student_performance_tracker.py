@@ -1,11 +1,47 @@
 # Console-based Student Performance Tracker
 
-# Package imports
-from dataclasses import dataclass, field
-
-modules:list[str] = [
+# Module List
+modules = [
     "Programming",
     "Networking",
     "Database Systems",
     "Academic and Professional Skills",
 ]
+
+# Student Class
+class Student:
+    def __init__(self, name, module_list, marks_list):
+        self.name = name
+        self.module_list = module_list
+        self.marks_list = marks_list
+        self.average = self.calculate_average()
+        self.grade = self.determine_grade()
+
+    def calculate_average(self):
+        if len(self.marks_list) == 0:
+            return 0.0
+
+        total = 0.0
+        for mark in self.marks_list:
+            total += mark
+
+        return round(total / len(self.marks_list), 2)
+
+    def determine_grade(self):
+        if self.average >= 70.0:
+            return "Distinction"
+        elif self.average >= 60.0:
+            return "Merit"
+        elif self.average >= 50.0:
+            return "Pass"
+        else:
+            return "Fail"
+
+    def display_summary(self):
+        print("\n--- Performance Summary ---")
+        print(f"Student Name : {self.name}")
+        print(f"Average Score: {self.average:.2f}%")
+        print(f"Final Grade  : {self.grade}")
+        print("Module Breakdown:")
+
+       
