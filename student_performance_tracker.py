@@ -55,6 +55,7 @@ class PerformanceTracker:
         self.module_list = module_list
         self.students = []
 
+    # Prompt user until a non-empty name is entered and removes whitespace from the beginning and end of the string. If the name is empty, it prints an error message and prompts again.
     def valid_name(self):
         while True:
             name = input("Enter student name: ").strip()
@@ -63,3 +64,14 @@ class PerformanceTracker:
             else:
                 print("Name cannot be empty. Please try again.")
     
+    # Prompt user until a valid mark is entered for the specified module. It checks if the input is a number between 0 and 100. If the input is invalid, it prints an error message and prompts again.
+    def valid_mark(self, module_name):
+        while True:
+            try:
+                mark = float(input(f"Enter mark for {module_name}: "))
+                if 0 <= mark <= 100:
+                    return mark
+                else:
+                    print("Invalid mark. Please enter a number between 0 and 100.")
+            except ValueError:
+                print("Invalid input. Please enter a valid number.")
