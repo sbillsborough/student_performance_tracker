@@ -78,6 +78,7 @@ class PerformanceTracker:
 
     # add_student method to add a new student record. It prompts for the student's name and marks for each module, creates a Student object, and adds it to the students list.
     def add_student(self):
+        print("Add a new student:")
         name = self.valid_name()
         marks = []
 
@@ -85,7 +86,48 @@ class PerformanceTracker:
         for module in self.module_list:
             mark = self.valid_mark(module)
             marks.append(mark)
-            
+
         student = Student(name, self.module_list, marks)
         self.students.append(student)
         print(f"Student {name} added successfully.")
+
+    # display_all_students method to display a summary of all students' performance. It iterates through the students list and calls the display_summary method for each student.
+    def display_all_students(self):
+        print("All Student Records:")
+        if len(self.students) == 0:
+            print("No student records available.")
+        else:
+            for student in self.students:
+                student.display_summary()
+
+        count = len(self.students)
+        for student in self.students:
+            print(f"Total Students: {count} | Average: {student.average:.2f}% | Grade: {student.grade}")
+            for i in range(len(student.module_list)):
+                print(f"    {student.module_list[i]}: {student.marks_list[i]:.2f}%")
+            count += 1
+
+    # run_menu method to display the console menu and handle user input. It provides options to add a student, view all students, or exit the program. The method runs in an indefinite loop until the user chooses to exit.
+    def run_menu(self):
+            """Run an indefinite while loop for the console menu until Exit is chosen."""
+            while True:
+                print("Student Performance Tracker Menu:")
+                print("1. Add Student Record")
+                print("2. View All Student Records")
+                print("3. Exit")
+    
+                try:
+                    choice = int(input("Select an option (1-3): ").strip())
+                except ValueError:
+                    print("Error: Please enter a valid number (1, 2, or 3).")
+                    continue
+    
+                if choice == 1:
+                    self.add_student()
+                elif choice == 2:
+                    self.view_all_students()
+                elif choice == 3:
+                    print(f"Exiting program. Total students recorded: {len(self.students)}.")
+                    break
+                else:
+                    print("Error: Invalid choice. Please select 1, 2, or 3.")
