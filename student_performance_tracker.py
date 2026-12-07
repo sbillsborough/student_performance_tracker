@@ -47,3 +47,19 @@ class Student:
         # Loop through indices to match each module with its corresponding mark
         for i in range(len(self.module_list)):
             print(f"  - {self.module_list[i]}: {self.marks_list[i]:.2f}%")
+
+# PerformanceTracker class for student records, input validation, and console menu
+
+class PerformanceTracker:
+    def __init__(self, module_list):
+        self.module_list = module_list
+        self.students = []
+
+    def valid_name(self):
+        while True:
+            name = input("Enter student name: ").strip()
+            if name:
+                return name
+            else:
+                print("Name cannot be empty. Please try again.")
+    
