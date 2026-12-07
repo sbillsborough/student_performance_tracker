@@ -75,3 +75,17 @@ class PerformanceTracker:
                     print("Invalid mark. Please enter a number between 0 and 100.")
             except ValueError:
                 print("Invalid input. Please enter a valid number.")
+
+    # add_student method to add a new student record. It prompts for the student's name and marks for each module, creates a Student object, and adds it to the students list.
+    def add_student(self):
+        name = self.valid_name()
+        marks = []
+
+        # Iterate through the modules list to collect each mark
+        for module in self.module_list:
+            mark = self.valid_mark(module)
+            marks.append(mark)
+            
+        student = Student(name, self.module_list, marks)
+        self.students.append(student)
+        print(f"Student {name} added successfully.")
