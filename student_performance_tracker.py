@@ -78,6 +78,7 @@ class PerformanceTracker:
 
     # add_student method to add a new student record. It prompts for the student's name and marks for each module, creates a Student object, and adds it to the students list.
     def add_student(self):
+        print("Add a new student:")
         name = self.valid_name()
         marks = []
 
@@ -85,7 +86,23 @@ class PerformanceTracker:
         for module in self.module_list:
             mark = self.valid_mark(module)
             marks.append(mark)
-            
+
         student = Student(name, self.module_list, marks)
         self.students.append(student)
         print(f"Student {name} added successfully.")
+
+    # display_all_students method to display a summary of all students' performance. It iterates through the students list and calls the display_summary method for each student.
+    def display_all_students(self):
+        print("All Student Records:")
+        if len(self.students) == 0:
+            print("No student records available.")
+        else:
+            for student in self.students:
+                student.display_summary()
+
+        count = len(self.students)
+        for student in self.students:
+            print(f"Total Students: {count} | Average: {student.average:.2f}% | Grade: {student.grade}")
+            for i in range(len(student.module_list)):
+                print(f"    {student.module_list[i]}: {student.marks_list[i]:.2f}%")
+            count += 1
