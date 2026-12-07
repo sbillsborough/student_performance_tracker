@@ -55,4 +55,11 @@ class PerformanceTracker:
         self.module_list = module_list
         self.students = []
 
+    def valid_name(self):
+        while True:
+            name = input("Enter student name: ").strip()
+            if name:
+                return name
+            else:
+                print("Name cannot be empty. Please try again.")
     
