@@ -106,3 +106,28 @@ class PerformanceTracker:
             for i in range(len(student.module_list)):
                 print(f"    {student.module_list[i]}: {student.marks_list[i]:.2f}%")
             count += 1
+
+    # run_menu method to display the console menu and handle user input. It provides options to add a student, view all students, or exit the program. The method runs in an indefinite loop until the user chooses to exit.
+    def run_menu(self):
+            """Run an indefinite while loop for the console menu until Exit is chosen."""
+            while True:
+                print("Student Performance Tracker Menu:")
+                print("1. Add Student Record")
+                print("2. View All Student Records")
+                print("3. Exit")
+    
+                try:
+                    choice = int(input("Select an option (1-3): ").strip())
+                except ValueError:
+                    print("Error: Please enter a valid number (1, 2, or 3).")
+                    continue
+    
+                if choice == 1:
+                    self.add_student()
+                elif choice == 2:
+                    self.view_all_students()
+                elif choice == 3:
+                    print(f"\nExiting program. Total students recorded: {len(self.students)}.")
+                    break
+                else:
+                    print("Error: Invalid choice. Please select 1, 2, or 3.")
