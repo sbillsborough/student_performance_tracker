@@ -127,7 +127,7 @@ class PerformanceTracker:
                 elif choice == 2:
                     self.view_all_students()
                 elif choice == 3:
-                    print(f"\nExiting program. Total students recorded: {len(self.students)}.")
+                    print(f"Exiting program. Total students recorded: {len(self.students)}.")
                     break
                 else:
                     print("Error: Invalid choice. Please select 1, 2, or 3.")
