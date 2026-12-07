@@ -125,7 +125,7 @@ class PerformanceTracker:
                 if choice == 1:
                     self.add_student()
                 elif choice == 2:
-                    self.view_all_students()
+                    self.display_all_students()
                 elif choice == 3:
                     print(f"Exiting program. Total students recorded: {len(self.students)}.")
                     break
